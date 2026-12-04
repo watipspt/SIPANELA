@@ -16,7 +16,6 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.res.ResourcesCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -274,9 +273,6 @@ public class StatusActivity extends AppCompatActivity {
             timeOnly = tf.format(parsed);
         }
 
-        Typeface fontRegular = ResourcesCompat.getFont(this, R.font.poppins);
-        Typeface fontSemiBold = ResourcesCompat.getFont(this, R.font.poppins_semibold);
-
         float density = getResources().getDisplayMetrics().density;
         for (int i = 0; i < 4; i++) {
             View row = cardTimeline.getChildAt(i);
@@ -349,11 +345,7 @@ public class StatusActivity extends AppCompatActivity {
                 if (cntGroup.getChildCount() >= 2 && cntGroup.getChildAt(1) instanceof TextView) {
                     TextView descTv = (TextView) cntGroup.getChildAt(1);
                     descTv.setTextColor(Color.parseColor(isCurrentStep ? "#0C355A" : "#8A99AD"));
-                    if (isCurrentStep && fontSemiBold != null) {
-                        descTv.setTypeface(fontSemiBold);
-                    } else if (fontRegular != null) {
-                        descTv.setTypeface(fontRegular);
-                    }
+                    descTv.setTypeface(descTv.getTypeface(), isCurrentStep ? Typeface.BOLD : Typeface.NORMAL);
                 }
             }
         }

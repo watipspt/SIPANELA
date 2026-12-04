@@ -18,6 +18,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.example.sipanela.network.ApiClient;
 import com.example.sipanela.network.ApiErrorParser;
@@ -36,6 +37,7 @@ import retrofit2.Response;
 
 public class StatusActivity extends AppCompatActivity {
 
+    private SwipeRefreshLayout swipeRefresh;
     private LinearLayout navBeranda, navStatus, navNotifikasi, navProfil;
     private LinearLayout cardTimeline, llSurveySection, cardSurvey1, cardSurvey2;
     private LinearLayout btnIsiSurvei, btnLihatSurvei;
@@ -72,6 +74,15 @@ public class StatusActivity extends AppCompatActivity {
     }
 
     private void initViews() {
+        swipeRefresh = findViewById(R.id.swipeRefresh);
+        if (swipeRefresh != null) {
+            swipeRefresh.setColorSchemeColors(Color.parseColor("#0C355A"), Color.parseColor("#0284C7"));
+            swipeRefresh.setOnRefreshListener(() -> {
+                loadMyReports();
+                loadSurveyRows();
+            });
+        }
+
         navBeranda = findViewById(R.id.navBeranda);
         navStatus = findViewById(R.id.navStatus);
         navNotifikasi = findViewById(R.id.navNotifikasi);
@@ -114,6 +125,7 @@ public class StatusActivity extends AppCompatActivity {
                     @NonNull Call<ApiResponse<ReportModels.MyReportsData>> call,
                     @NonNull Response<ApiResponse<ReportModels.MyReportsData>> response
             ) {
+                if (swipeRefresh != null) swipeRefresh.setRefreshing(false);
                 if (isFinishing() || isDestroyed()) return;
 
                 if (response.code() == 401) {
@@ -131,6 +143,7 @@ public class StatusActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(@NonNull Call<ApiResponse<ReportModels.MyReportsData>> call, @NonNull Throwable t) {
+                if (swipeRefresh != null) swipeRefresh.setRefreshing(false);
                 if (isFinishing() || isDestroyed()) return;
                 Toast.makeText(StatusActivity.this, ApiErrorParser.parseNetworkFailure(t), Toast.LENGTH_SHORT).show();
             }
@@ -162,7 +175,7 @@ public class StatusActivity extends AppCompatActivity {
                     : "-");
         }
         if (tvReportedDate != null) {
-            tvReportedDate.setText(ApiUtils.formatIndonesianDateTime(report.getTanggalLaporan()));
+            tvReportedDate.setText("Dilaporkan pada: " + ApiUtils.formatIndonesianDateTime(report.getTanggalLaporan()));
         }
 
         applyStatusBadge(report.getStatus());
@@ -278,8 +291,7 @@ public class StatusActivity extends AppCompatActivity {
                     FrameLayout circle = (FrameLayout) indGroup.getChildAt(0);
                     circle.removeAllViews();
                     if (isCompletedStep) {
-                        boolean isGreenFinal = allCompleted && i == 3;
-                        circle.setBackgroundResource(isGreenFinal ? R.drawable.bg_circle_step_completed : R.drawable.bg_circle_red_solid);
+                        circle.setBackgroundResource(R.drawable.bg_circle_step_completed);
                         ImageView check = new ImageView(this);
                         int sizePx = Math.round(16 * density);
                         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(sizePx, sizePx, Gravity.CENTER);
@@ -307,7 +319,7 @@ public class StatusActivity extends AppCompatActivity {
                 }
                 if (indGroup.getChildCount() >= 2) {
                     View line = indGroup.getChildAt(1);
-                    line.setBackgroundColor(Color.parseColor(isCompletedStep ? "#CB3A3A" : "#CBD5E1"));
+                    line.setBackgroundColor(Color.parseColor(isCompletedStep ? "#16A34A" : "#CBD5E1"));
                 }
             }
 

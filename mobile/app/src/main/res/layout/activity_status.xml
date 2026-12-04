@@ -9,250 +9,537 @@
     android:fitsSystemWindows="true"
     tools:context=".StatusActivity">
 
-    <!-- Scrollable Content -->
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/scrollView"
+    <!-- Pull-to-Refresh Wrapper -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:paddingBottom="20dp"
         app:layout_constraintBottom_toTopOf="@+id/llBottomNav"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <LinearLayout
+        <!-- Scrollable Content -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="20dp">
 
-            <!-- Card 1: Active Report Header Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/bg_card_white"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:orientation="vertical">
 
-                <!-- Category & Status Badge -->
-                <RelativeLayout
+                <!-- Card 1: Active Report Header Card -->
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/bg_card_white"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                    <TextView
-                        android:id="@+id/tvCategoryLabel"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:fontFamily="@font/poppins"
-                        app:fontFamily="@font/poppins"
-                        android:text="Kategori Laporan"
-                        android:textColor="#8A99AD"
-                        android:textSize="12sp" />
+                    <!-- Category & Status Badge -->
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
 
+                        <TextView
+                            android:id="@+id/tvCategoryLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:text="Kategori Laporan"
+                            android:textColor="#8A99AD"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvStatusBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:background="@drawable/bg_badge_yellow_border"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:paddingStart="12dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="4dp"
+                            android:text="Diverifikasi"
+                            android:textColor="#B45309"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
+
+                    <!-- Report Title -->
                     <TextView
-                        android:id="@+id/tvStatusBadge"
-                        android:layout_width="wrap_content"
+                        android:id="@+id/tvReportTitle"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:background="@drawable/bg_badge_yellow_border"
+                        android:layout_marginTop="6dp"
                         android:fontFamily="@font/poppins_semibold"
                         app:fontFamily="@font/poppins_semibold"
-                        android:paddingStart="12dp"
-                        android:paddingTop="4dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="4dp"
-                        android:text="Diverifikasi"
-                        android:textColor="#B45309"
-                        android:textSize="11sp"
+                        android:text="Dugaan Transaksi Ilegal"
+                        android:textColor="@color/navy_primary"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
-                </RelativeLayout>
 
-                <!-- Report Title -->
-                <TextView
-                    android:id="@+id/tvReportTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:fontFamily="@font/poppins_semibold"
-                    app:fontFamily="@font/poppins_semibold"
-                    android:text="Dugaan Transaksi Ilegal"
-                    android:textColor="@color/navy_primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                    <!-- Divider Line -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="#E2E8F0" />
 
-                <!-- Divider Line -->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="12dp"
-                    android:layout_marginBottom="12dp"
-                    android:background="#E2E8F0" />
-
-                <!-- Reported Date Row -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:contentDescription="Calendar"
-                        android:src="@drawable/ic_calendar"
-                        app:tint="#8A99AD" />
-
-                    <TextView
-                        android:id="@+id/tvReportedDate"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:fontFamily="@font/poppins"
-                        app:fontFamily="@font/poppins"
-                        android:text="Dilaporkan pada: 24 Okt 2024, 14:15 WIB"
-                        android:textColor="#8A99AD"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <!-- Card 2: Timeline Progress Box -->
-            <LinearLayout
-                android:id="@+id/cardTimeline"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/bg_card_white"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <!-- Step 1: Menunggu (Completed) -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <!-- Indicator Column -->
+                    <!-- Reported Date Row -->
                     <LinearLayout
-                        android:layout_width="28dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                        <FrameLayout
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:background="@drawable/bg_circle_red_solid">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:contentDescription="Calendar"
+                            android:src="@drawable/ic_calendar"
+                            app:tint="#8A99AD" />
 
-                            <ImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                android:layout_gravity="center"
-                                android:contentDescription="Checked"
-                                android:src="@drawable/ic_check_white" />
-                        </FrameLayout>
-
-                        <View
-                            android:layout_width="2dp"
-                            android:layout_height="44dp"
-                            android:background="#CB3A3A" />
+                        <TextView
+                            android:id="@+id/tvReportedDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:text="Dilaporkan pada: 24 Okt 2024, 14:15 WIB"
+                            android:textColor="#8A99AD"
+                            android:textSize="12sp" />
                     </LinearLayout>
 
-                    <!-- Content Column -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                </LinearLayout>
 
+                <!-- Card 2: Timeline Progress Box -->
+                <LinearLayout
+                    android:id="@+id/cardTimeline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/bg_card_white"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- Step 1: Menunggu (Completed) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <!-- Indicator Column -->
                         <LinearLayout
-                            android:layout_width="match_parent"
+                            android:layout_width="28dp"
                             android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <FrameLayout
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:background="@drawable/bg_circle_red_solid">
+
+                                <ImageView
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="Checked"
+                                    android:src="@drawable/ic_check_white" />
+                            </FrameLayout>
+
+                            <View
+                                android:layout_width="2dp"
+                                android:layout_height="44dp"
+                                android:background="#CB3A3A" />
+                        </LinearLayout>
+
+                        <!-- Content Column -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    app:fontFamily="@font/poppins_semibold"
+                                    android:text="Menunggu"
+                                    android:textColor="@color/navy_primary"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppins"
+                                    app:fontFamily="@font/poppins"
+                                    android:text="14:15"
+                                    android:textColor="#8A99AD"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
 
                             <TextView
-                                android:layout_width="0dp"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/poppins"
+                                app:fontFamily="@font/poppins"
+                                android:text="Laporan anda sudah diterima oleh satgas"
+                                android:textColor="#8A99AD"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Step 2: Diverifikasi (Active) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <!-- Indicator Column -->
+                        <LinearLayout
+                            android:layout_width="28dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <FrameLayout
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:background="@drawable/bg_circle_amber_solid">
+
+                                <ImageView
+                                    android:layout_width="14dp"
+                                    android:layout_height="14dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="Hourglass"
+                                    android:src="@drawable/ic_hourglass"
+                                    app:tint="#FFFFFF" />
+                            </FrameLayout>
+
+                            <View
+                                android:layout_width="2dp"
+                                android:layout_height="48dp"
+                                android:background="#CBD5E1" />
+                        </LinearLayout>
+
+                        <!-- Content Column -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    app:fontFamily="@font/poppins_semibold"
+                                    android:text="Diverifikasi"
+                                    android:textColor="@color/navy_primary"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:background="@drawable/bg_badge_yellow_saat_ini"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    app:fontFamily="@font/poppins_semibold"
+                                    android:paddingStart="8dp"
+                                    android:paddingTop="2dp"
+                                    android:paddingEnd="8dp"
+                                    android:paddingBottom="2dp"
+                                    android:text="Saat Ini"
+                                    android:textColor="#B45309"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
                                 android:fontFamily="@font/poppins_semibold"
                                 app:fontFamily="@font/poppins_semibold"
-                                android:text="Menunggu"
+                                android:text="Laporan sedang diverifikasi oleh satgas"
                                 android:textColor="@color/navy_primary"
-                                android:textSize="15sp"
-                                android:textStyle="bold" />
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Step 3: Investigasi (Upcoming) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <!-- Indicator Column -->
+                        <LinearLayout
+                            android:layout_width="28dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <FrameLayout
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:background="@drawable/bg_circle_grey_solid">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_circle_dot_grey" />
+                            </FrameLayout>
+
+                            <View
+                                android:layout_width="2dp"
+                                android:layout_height="48dp"
+                                android:background="#CBD5E1" />
+                        </LinearLayout>
+
+                        <!-- Content Column -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_semibold"
+                                app:fontFamily="@font/poppins_semibold"
+                                android:text="Investigasi"
+                                android:textColor="#64748B"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
                                 android:fontFamily="@font/poppins"
                                 app:fontFamily="@font/poppins"
-                                android:text="14:15"
+                                android:text="Satgas sedang melakukan\ninvestigasi lapangan"
                                 android:textColor="#8A99AD"
-                                android:textSize="12sp" />
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Step 4: Selesai (Upcoming) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <!-- Indicator Column -->
+                        <LinearLayout
+                            android:layout_width="28dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <FrameLayout
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:background="@drawable/bg_circle_grey_solid">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_circle_dot_grey" />
+                            </FrameLayout>
                         </LinearLayout>
 
+                        <!-- Content Column -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_semibold"
+                                app:fontFamily="@font/poppins_semibold"
+                                android:text="Selesai"
+                                android:textColor="#64748B"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/poppins"
+                                app:fontFamily="@font/poppins"
+                                android:text="Laporan telah selesai ditangani"
+                                android:textColor="#8A99AD"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Section 3: Bukti Foto -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginEnd="20dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="Bukti Foto"
+                            android:src="@drawable/ic_document_upload"
+                            app:tint="@color/navy_primary" />
+
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:fontFamily="@font/poppins_bold"
+                            app:fontFamily="@font/poppins_bold"
+                            android:text="Bukti Foto"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Photo Card -->
+                    <LinearLayout
+                        android:layout_width="240dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_card_white"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="match_parent"
+                            android:layout_height="140dp"
+                            app:cardCornerRadius="10dp"
+                            app:cardElevation="0dp">
+
+                            <ImageView
+                                android:id="@+id/imgBuktiFoto"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="Bukti Lab"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/img_lab_komputer" />
+                        </androidx.cardview.widget.CardView>
+
+                        <TextView
+                            android:id="@+id/tvFotoName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:text="foto_lab_komputer_tkp.jpg"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvFotoSize"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:fontFamily="@font/poppins"
                             app:fontFamily="@font/poppins"
-                            android:text="Laporan anda sudah diterima oleh satgas"
+                            android:text="2.4 MB • Terenkripsi"
                             android:textColor="#8A99AD"
-                            android:textSize="13sp" />
+                            android:textSize="12sp" />
                     </LinearLayout>
+
                 </LinearLayout>
 
-                <!-- Step 2: Diverifikasi (Active) -->
+                <!-- Section 4: LAPORAN SELESAI DIEVALUASI -->
                 <LinearLayout
+                    android:id="@+id/llSurveySection"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="28dp"
+                    android:layout_marginEnd="20dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
 
-                    <!-- Indicator Column -->
-                    <LinearLayout
-                        android:layout_width="28dp"
+                    <TextView
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical">
+                        android:layout_marginBottom="12dp"
+                        android:fontFamily="@font/poppins_bold"
+                        app:fontFamily="@font/poppins_bold"
+                        android:letterSpacing="0.04"
+                        android:text="LAPORAN SELESAI DIEVALUASI"
+                        android:textColor="#64748B"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
 
-                        <FrameLayout
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:background="@drawable/bg_circle_amber_solid">
-
-                            <ImageView
-                                android:layout_width="14dp"
-                                android:layout_height="14dp"
-                                android:layout_gravity="center"
-                                android:contentDescription="Hourglass"
-                                android:src="@drawable/ic_hourglass"
-                                app:tint="#FFFFFF" />
-                        </FrameLayout>
-
-                        <View
-                            android:layout_width="2dp"
-                            android:layout_height="48dp"
-                            android:background="#CBD5E1" />
-                    </LinearLayout>
-
-                    <!-- Content Column -->
+                    <!-- Card Evaluasi 1 -->
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:id="@+id/cardSurvey1"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:layout_marginBottom="12dp"
+                        android:background="@drawable/bg_card_white"
+                        android:orientation="vertical"
+                        android:padding="16dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -261,524 +548,244 @@
                             android:orientation="horizontal">
 
                             <TextView
-                                android:layout_width="wrap_content"
+                                android:id="@+id/tvSurveyTicket1"
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/poppins_semibold"
-                                app:fontFamily="@font/poppins_semibold"
-                                android:text="Diverifikasi"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/poppins_bold"
+                                app:fontFamily="@font/poppins_bold"
+                                android:text="-"
                                 android:textColor="@color/navy_primary"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
 
                             <TextView
+                                android:id="@+id/tvSurveiBadge89"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
-                                android:background="@drawable/bg_badge_yellow_saat_ini"
+                                android:background="@drawable/bg_badge_gray_pill"
                                 android:fontFamily="@font/poppins_semibold"
                                 app:fontFamily="@font/poppins_semibold"
-                                android:paddingStart="8dp"
-                                android:paddingTop="2dp"
-                                android:paddingEnd="8dp"
-                                android:paddingBottom="2dp"
-                                android:text="Saat Ini"
-                                android:textColor="#B45309"
+                                android:paddingStart="10dp"
+                                android:paddingTop="4dp"
+                                android:paddingEnd="10dp"
+                                android:paddingBottom="4dp"
+                                android:text="Survei Belum Terisi"
+                                android:textColor="#475569"
                                 android:textSize="11sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
                         <TextView
+                            android:id="@+id/tvSurveyCategory1"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
+                            android:layout_marginTop="6dp"
                             android:fontFamily="@font/poppins_semibold"
                             app:fontFamily="@font/poppins_semibold"
-                            android:text="Laporan sedang diverifikasi oleh satgas"
+                            android:text="-"
                             android:textColor="@color/navy_primary"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </LinearLayout>
+                            android:textSize="14sp" />
 
-                <!-- Step 3: Investigasi (Upcoming) -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <!-- Indicator Column -->
-                    <LinearLayout
-                        android:layout_width="28dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical">
-
-                        <FrameLayout
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:background="@drawable/bg_circle_grey_solid">
-
-                            <View
-                                android:layout_width="10dp"
-                                android:layout_height="10dp"
-                                android:layout_gravity="center"
-                                android:background="@drawable/bg_circle_dot_grey" />
-                        </FrameLayout>
-
-                        <View
-                            android:layout_width="2dp"
-                            android:layout_height="48dp"
-                            android:background="#CBD5E1" />
-                    </LinearLayout>
-
-                    <!-- Content Column -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_semibold"
-                            app:fontFamily="@font/poppins_semibold"
-                            android:text="Investigasi"
-                            android:textColor="#64748B"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
+                        <!-- Grey Info Box -->
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:fontFamily="@font/poppins"
-                            app:fontFamily="@font/poppins"
-                            android:text="Satgas sedang melakukan\ninvestigasi lapangan"
-                            android:textColor="#8A99AD"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </LinearLayout>
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_grey_box"
+                            android:orientation="horizontal"
+                            android:padding="12dp">
 
-                <!-- Step 4: Selesai (Upcoming) -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/poppins"
+                                app:fontFamily="@font/poppins"
+                                android:text="Tanggal Selesai :"
+                                android:textColor="#8A99AD"
+                                android:textSize="13sp" />
 
-                    <!-- Indicator Column -->
-                    <LinearLayout
-                        android:layout_width="28dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical">
+                            <TextView
+                                android:id="@+id/tvSurveyDate1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_semibold"
+                                app:fontFamily="@font/poppins_semibold"
+                                android:text="-"
+                                android:textColor="@color/navy_primary"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
 
-                        <FrameLayout
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:background="@drawable/bg_circle_grey_solid">
-
-                            <View
-                                android:layout_width="10dp"
-                                android:layout_height="10dp"
-                                android:layout_gravity="center"
-                                android:background="@drawable/bg_circle_dot_grey" />
-                        </FrameLayout>
-                    </LinearLayout>
-
-                    <!-- Content Column -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
+                        <!-- Action Button: Isi Survei -->
+                        <LinearLayout
+                            android:id="@+id/btnIsiSurvei"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_semibold"
-                            app:fontFamily="@font/poppins_semibold"
-                            android:text="Selesai"
-                            android:textColor="#64748B"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_btn_outline_navy"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingTop="8dp"
+                            android:paddingEnd="16dp"
+                            android:paddingBottom="8dp">
 
-                        <TextView
+                            <TextView
+                                android:id="@+id/tvSurveiBtnText89"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_semibold"
+                                app:fontFamily="@font/poppins_semibold"
+                                android:text="Isi Survei"
+                                android:textColor="@color/navy_primary"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <ImageView
+                                android:id="@+id/ivSurveiBtnIcon89"
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:layout_marginStart="6dp"
+                                android:contentDescription="Eye"
+                                android:src="@drawable/ic_eye"
+                                app:tint="@color/navy_primary" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Card Evaluasi 2 -->
+                    <LinearLayout
+                        android:id="@+id/cardSurvey2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        android:background="@drawable/bg_card_white"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:fontFamily="@font/poppins"
-                            app:fontFamily="@font/poppins"
-                            android:text="Laporan telah selesai ditangani"
-                            android:textColor="#8A99AD"
-                            android:textSize="13sp" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvSurveyTicket2"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/poppins_bold"
+                                app:fontFamily="@font/poppins_bold"
+                                android:text="-"
+                                android:textColor="@color/navy_primary"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvSurveyBadge2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_badge_green_pill"
+                                android:fontFamily="@font/poppins_semibold"
+                                app:fontFamily="@font/poppins_semibold"
+                                android:paddingStart="10dp"
+                                android:paddingTop="4dp"
+                                android:paddingEnd="10dp"
+                                android:paddingBottom="4dp"
+                                android:text="Survei Terkirim"
+                                android:textColor="#FFFFFF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvSurveyCategory2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:text="-"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="14sp" />
+
+                        <!-- Grey Info Box -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_grey_box"
+                            android:orientation="horizontal"
+                            android:padding="12dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/poppins"
+                                app:fontFamily="@font/poppins"
+                                android:text="Tanggal Selesai:"
+                                android:textColor="#8A99AD"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/tvSurveyDate2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_semibold"
+                                app:fontFamily="@font/poppins_semibold"
+                                android:text="-"
+                                android:textColor="@color/navy_primary"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <!-- Action Button: Lihat Survei -->
+                        <LinearLayout
+                            android:id="@+id/btnLihatSurvei"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_btn_navy_solid"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingTop="8dp"
+                            android:paddingEnd="16dp"
+                            android:paddingBottom="8dp">
+
+                            <TextView
+                                android:id="@+id/tvSurveiBtnText2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_semibold"
+                                app:fontFamily="@font/poppins_semibold"
+                                android:text="Lihat Survei"
+                                android:textColor="#FFFFFF"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <ImageView
+                                android:id="@+id/ivSurveiBtnIcon2"
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:layout_marginStart="6dp"
+                                android:contentDescription="Eye"
+                                android:src="@drawable/ic_eye"
+                                app:tint="#FFFFFF" />
+                        </LinearLayout>
                     </LinearLayout>
+
                 </LinearLayout>
 
             </LinearLayout>
-
-            <!-- Section 3: Bukti Foto -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="24dp"
-                android:layout_marginEnd="20dp"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:contentDescription="Bukti Foto"
-                        android:src="@drawable/ic_document_upload"
-                        app:tint="@color/navy_primary" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:fontFamily="@font/poppins_bold"
-                        app:fontFamily="@font/poppins_bold"
-                        android:text="Bukti Foto"
-                        android:textColor="@color/navy_primary"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Photo Card -->
-                <LinearLayout
-                    android:layout_width="240dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_card_white"
-                    android:orientation="vertical"
-                    android:padding="12dp">
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="140dp"
-                        app:cardCornerRadius="10dp"
-                        app:cardElevation="0dp">
-
-                        <ImageView
-                            android:id="@+id/imgBuktiFoto"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:contentDescription="Bukti Lab"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/img_lab_komputer" />
-                    </androidx.cardview.widget.CardView>
-
-                    <TextView
-                        android:id="@+id/tvFotoName"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:fontFamily="@font/poppins_semibold"
-                        app:fontFamily="@font/poppins_semibold"
-                        android:text="foto_lab_komputer_tkp.jpg"
-                        android:textColor="@color/navy_primary"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvFotoSize"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:fontFamily="@font/poppins"
-                        app:fontFamily="@font/poppins"
-                        android:text="2.4 MB • Terenkripsi"
-                        android:textColor="#8A99AD"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <!-- Section 4: LAPORAN SELESAI DIEVALUASI -->
-            <LinearLayout
-                android:id="@+id/llSurveySection"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="28dp"
-                android:layout_marginEnd="20dp"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:fontFamily="@font/poppins_bold"
-                    app:fontFamily="@font/poppins_bold"
-                    android:letterSpacing="0.04"
-                    android:text="LAPORAN SELESAI DIEVALUASI"
-                    android:textColor="#64748B"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <!-- Card Evaluasi 1 -->
-                <LinearLayout
-                    android:id="@+id/cardSurvey1"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:background="@drawable/bg_card_white"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/tvSurveyTicket1"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/poppins_bold"
-                            app:fontFamily="@font/poppins_bold"
-                            android:text="-"
-                            android:textColor="@color/navy_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvSurveiBadge89"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_badge_gray_pill"
-                            android:fontFamily="@font/poppins_semibold"
-                            app:fontFamily="@font/poppins_semibold"
-                            android:paddingStart="10dp"
-                            android:paddingTop="4dp"
-                            android:paddingEnd="10dp"
-                            android:paddingBottom="4dp"
-                            android:text="Survei Belum Terisi"
-                            android:textColor="#475569"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/tvSurveyCategory1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:fontFamily="@font/poppins_semibold"
-                        app:fontFamily="@font/poppins_semibold"
-                        android:text="-"
-                        android:textColor="@color/navy_primary"
-                        android:textSize="14sp" />
-
-                    <!-- Grey Info Box -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:background="@drawable/bg_grey_box"
-                        android:orientation="horizontal"
-                        android:padding="12dp">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/poppins"
-                            app:fontFamily="@font/poppins"
-                            android:text="Tanggal Selesai :"
-                            android:textColor="#8A99AD"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            android:id="@+id/tvSurveyDate1"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_semibold"
-                            app:fontFamily="@font/poppins_semibold"
-                            android:text="-"
-                            android:textColor="@color/navy_primary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <!-- Action Button: Isi Survei -->
-                    <LinearLayout
-                        android:id="@+id/btnIsiSurvei"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:background="@drawable/bg_btn_outline_navy"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="16dp"
-                        android:paddingTop="8dp"
-                        android:paddingEnd="16dp"
-                        android:paddingBottom="8dp">
-
-                        <TextView
-                            android:id="@+id/tvSurveiBtnText89"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_semibold"
-                            app:fontFamily="@font/poppins_semibold"
-                            android:text="Isi Survei"
-                            android:textColor="@color/navy_primary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:id="@+id/ivSurveiBtnIcon89"
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
-                            android:layout_marginStart="6dp"
-                            android:contentDescription="Eye"
-                            android:src="@drawable/ic_eye"
-                            app:tint="@color/navy_primary" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- Card Evaluasi 2 -->
-                <LinearLayout
-                    android:id="@+id/cardSurvey2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="24dp"
-                    android:background="@drawable/bg_card_white"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/tvSurveyTicket2"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/poppins_bold"
-                            app:fontFamily="@font/poppins_bold"
-                            android:text="-"
-                            android:textColor="@color/navy_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvSurveyBadge2"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_badge_green_pill"
-                            android:fontFamily="@font/poppins_semibold"
-                            app:fontFamily="@font/poppins_semibold"
-                            android:paddingStart="10dp"
-                            android:paddingTop="4dp"
-                            android:paddingEnd="10dp"
-                            android:paddingBottom="4dp"
-                            android:text="Survei Terkirim"
-                            android:textColor="#FFFFFF"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/tvSurveyCategory2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:fontFamily="@font/poppins_semibold"
-                        app:fontFamily="@font/poppins_semibold"
-                        android:text="-"
-                        android:textColor="@color/navy_primary"
-                        android:textSize="14sp" />
-
-                    <!-- Grey Info Box -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:background="@drawable/bg_grey_box"
-                        android:orientation="horizontal"
-                        android:padding="12dp">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/poppins"
-                            app:fontFamily="@font/poppins"
-                            android:text="Tanggal Selesai:"
-                            android:textColor="#8A99AD"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            android:id="@+id/tvSurveyDate2"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_semibold"
-                            app:fontFamily="@font/poppins_semibold"
-                            android:text="-"
-                            android:textColor="@color/navy_primary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <!-- Action Button: Lihat Survei -->
-                    <LinearLayout
-                        android:id="@+id/btnLihatSurvei"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:background="@drawable/bg_btn_navy_solid"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="16dp"
-                        android:paddingTop="8dp"
-                        android:paddingEnd="16dp"
-                        android:paddingBottom="8dp">
-
-                        <TextView
-                            android:id="@+id/tvSurveiBtnText2"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_semibold"
-                            app:fontFamily="@font/poppins_semibold"
-                            android:text="Lihat Survei"
-                            android:textColor="#FFFFFF"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:id="@+id/ivSurveiBtnIcon2"
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
-                            android:layout_marginStart="6dp"
-                            android:contentDescription="Eye"
-                            android:src="@drawable/ic_eye"
-                            app:tint="#FFFFFF" />
-                    </LinearLayout>
-                </LinearLayout>
-
-            </LinearLayout>
-
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <!-- Bottom Navigation Bar -->
     <LinearLayout

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@android:id/text1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:ellipsize="end"
+    android:fontFamily="@font/poppins_regular"
+    app:fontFamily="@font/poppins_regular"
+    android:gravity="center_vertical"
+    android:maxLines="1"
+    android:paddingStart="16dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="36dp"
+    android:paddingBottom="10dp"
+    android:textColor="@color/navy_primary"
+    android:textSize="14sp" />

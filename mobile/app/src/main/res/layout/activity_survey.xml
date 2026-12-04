@@ -1,0 +1,1012 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:fitsSystemWindows="true"
+    tools:context=".SurveyActivity">
+
+    <!-- Top Navigation Header -->
+    <LinearLayout
+        android:id="@+id/llHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Kembali"
+            android:focusable="true"
+            android:src="@drawable/ic_arrow_back" />
+
+        <TextView
+            android:id="@+id/tvHeaderTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:fontFamily="@font/poppins_bold"
+            app:fontFamily="@font/poppins_bold"
+            android:text="Survei Kepuasan"
+            android:textColor="@color/navy_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Scrollable Content -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingBottom="24dp"
+        app:layout_constraintBottom_toTopOf="@+id/llBottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/llHeader">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Card 1: Survey Overview Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/bg_card_white"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_bold"
+                    app:fontFamily="@font/poppins_bold"
+                    android:text="Survei Kepuasan Laporan"
+                    android:textColor="@color/navy_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="#E2E8F0" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:contentDescription="Ticket"
+                        android:src="@drawable/ic_ticket"
+                        app:tint="#8A99AD" />
+
+                    <TextView
+                        android:id="@+id/tvTicketId"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="@font/poppins"
+                        app:fontFamily="@font/poppins"
+                        android:text="ID Laporan: #SPN-2026-089"
+                        android:textColor="#64748B"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Question 1 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/bg_card_white"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="@drawable/bg_number_box"
+                        android:fontFamily="@font/poppins_bold"
+                        app:fontFamily="@font/poppins_bold"
+                        android:gravity="center"
+                        android:text="1"
+                        android:textColor="@color/navy_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/poppins_bold"
+                        app:fontFamily="@font/poppins_bold"
+                        android:text="Kemudahan Pelaporan Aplikasi"
+                        android:textColor="@color/navy_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="44dp"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/poppins"
+                    app:fontFamily="@font/poppins"
+                    android:text="Bagaimana tingkat kepuasan Anda terhadap kemudahan aplikasi SIPANELA dalam proses pengaduan dugaan kasus narkoba?"
+                    android:textColor="#64748B"
+                    android:textSize="13sp" />
+
+                <!-- Rating Options (1 to 5) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="horizontal">
+
+                    <!-- Rating 1 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ1_1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ1_1"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="1"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Sangat\nTidak Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Rating 2 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ1_2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ1_2"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="2"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Tidak Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Rating 3 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ1_3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ1_3"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="3"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Cukup Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Rating 4 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ1_4"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ1_4"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="4"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Rating 5 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ1_5"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ1_5"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="5"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Sangat Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Question 2 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/bg_card_white"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="@drawable/bg_number_box"
+                        android:fontFamily="@font/poppins_bold"
+                        app:fontFamily="@font/poppins_bold"
+                        android:gravity="center"
+                        android:text="2"
+                        android:textColor="@color/navy_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/poppins_bold"
+                        app:fontFamily="@font/poppins_bold"
+                        android:text="Kesigapan Tim Satgas P4GN"
+                        android:textColor="@color/navy_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="44dp"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/poppins"
+                    app:fontFamily="@font/poppins"
+                    android:text="Seberapa puas Anda terhadap responsivitas dan kesigapan petugas dalam menindaklanjuti laporan dugaan peredaran narkoba?"
+                    android:textColor="#64748B"
+                    android:textSize="13sp" />
+
+                <!-- Rating Options (1 to 5) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="horizontal">
+
+                    <!-- Rating 1 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ2_1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ2_1"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="1"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Sangat\nTidak Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Rating 2 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ2_2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ2_2"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="2"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Tidak Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Rating 3 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ2_3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ2_3"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="3"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Cukup Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Rating 4 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ2_4"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ2_4"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="4"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Rating 5 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ2_5"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ2_5"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="5"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Sangat Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Question 3 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/bg_card_white"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="@drawable/bg_number_box"
+                        android:fontFamily="@font/poppins_bold"
+                        app:fontFamily="@font/poppins_bold"
+                        android:gravity="center"
+                        android:text="3"
+                        android:textColor="@color/navy_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/poppins_bold"
+                        app:fontFamily="@font/poppins_bold"
+                        android:text="Kejelasan &amp; Transparansi Proses"
+                        android:textColor="@color/navy_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="44dp"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/poppins"
+                    app:fontFamily="@font/poppins"
+                    android:text="Bagaimana kejelasan tahapan penanganan kasus yang diperbarui secara sistematis pada sistem pelacakan SIPANELA?"
+                    android:textColor="#64748B"
+                    android:textSize="13sp" />
+
+                <!-- Rating Options (1 to 5) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="horizontal">
+
+                    <!-- Rating 1 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ3_1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ3_1"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="1"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Sangat\nTidak Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Rating 2 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ3_2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ3_2"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="2"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Tidak Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Rating 3 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ3_3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ3_3"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="3"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Cukup Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Rating 4 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ3_4"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ3_4"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="4"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Rating 5 -->
+                    <LinearLayout
+                        android:id="@+id/btnQ3_5"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBoxQ3_5"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_rating_box_unselected"
+                            android:fontFamily="@font/poppins_semibold"
+                            app:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="5"
+                            android:textColor="@color/navy_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/poppins"
+                            app:fontFamily="@font/poppins"
+                            android:gravity="center"
+                            android:text="Sangat Puas"
+                            android:textColor="#8A99AD"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Submit / Action Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSubmitSurvey"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="24dp"
+                android:backgroundTint="@color/navy_primary"
+                android:fontFamily="@font/poppins_bold"
+                app:fontFamily="@font/poppins_bold"
+                android:text="Kirim Laporan"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:cornerRadius="12dp" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom Navigation Bar -->
+    <LinearLayout
+        android:id="@+id/llBottomNav"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:background="@color/white"
+        android:elevation="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Beranda -->
+        <LinearLayout
+            android:id="@+id/navBeranda"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Beranda"
+                android:src="@drawable/ic_home"
+                app:tint="#8A99AD" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/poppins"
+                app:fontFamily="@font/poppins"
+                android:text="Beranda"
+                android:textColor="#8A99AD"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Status (Active) -->
+        <LinearLayout
+            android:id="@+id/navStatus"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Status"
+                android:src="@drawable/ic_status"
+                app:tint="@color/navy_primary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/poppins"
+                app:fontFamily="@font/poppins"
+                android:text="Status"
+                android:textColor="@color/navy_primary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Notifikasi -->
+        <LinearLayout
+            android:id="@+id/navNotifikasi"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Notifikasi"
+                android:src="@drawable/ic_bell"
+                app:tint="#8A99AD" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/poppins"
+                app:fontFamily="@font/poppins"
+                android:text="Notifikasi"
+                android:textColor="#8A99AD"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Profil -->
+        <LinearLayout
+            android:id="@+id/navProfil"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Profil"
+                android:src="@drawable/ic_profile"
+                app:tint="#8A99AD" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/poppins"
+                app:fontFamily="@font/poppins"
+                android:text="Profil"
+                android:textColor="#8A99AD"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

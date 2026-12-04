@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:cardUseCompatPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Image Container with Badge -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="180dp">
+
+            <ImageView
+                android:id="@+id/ivNewsImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Gambar Berita"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_news_bnn" />
+
+            <!-- Category Badge -->
+            <TextView
+                android:id="@+id/tvBadgeCategory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="12dp"
+                android:background="@drawable/bg_badge_cyan"
+                android:fontFamily="@font/poppins"
+                app:fontFamily="@font/poppins"
+                android:paddingStart="12dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="5dp"
+                android:textColor="@color/navy_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="SIARAN PERS" />
+        </FrameLayout>
+
+        <!-- News Details -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvNewsTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins"
+                app:fontFamily="@font/poppins"
+                android:lineSpacingExtra="2dp"
+                android:maxLines="2"
+                android:textColor="@color/navy_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="BNN RI MUSNAHKAN BARANG BUKTI 12 KASUS NARKOTIKA, 25 TERSANGKA DIAMANKAN" />
+
+            <!-- Author & Date Meta -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:contentDescription="Penulis"
+                    android:src="@drawable/ic_person"
+                    app:tint="#64748B" />
+
+                <TextView
+                    android:id="@+id/tvNewsMeta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:fontFamily="@font/poppins"
+                    app:fontFamily="@font/poppins"
+                    android:textColor="#64748B"
+                    android:textSize="11sp"
+                    tools:text="Oleh Humas BNN • 23 Sep 2026" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

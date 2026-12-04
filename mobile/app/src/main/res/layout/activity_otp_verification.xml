@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fitsSystemWindows="true"
+    tools:context=".OtpVerificationActivity">
+
+    <!-- Pembungkus dalam agar padding 28dp tidak hilang saat di-run di HP -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:paddingStart="28dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="28dp"
+        android:paddingBottom="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Top Navigation Header -->
+        <LinearLayout
+            android:id="@+id/llHeader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/otp_title"
+                android:focusable="true"
+                android:src="@drawable/ic_arrow_back" />
+
+            <TextView
+                android:id="@+id/tvHeaderTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:fontFamily="@font/poppins"
+                android:text="@string/otp_title"
+                android:textColor="@color/navy_primary"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:fontFamily="@font/poppins_semibold" />
+        </LinearLayout>
+
+        <!-- Description Text -->
+        <TextView
+            android:id="@+id/tvDescription"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/poppins_regular"
+            android:lineSpacingExtra="3dp"
+            android:text="@string/otp_description"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            app:fontFamily="@font/poppins_regular"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/llHeader" />
+
+        <!-- 6-digit OTP Inputs Container -->
+        <LinearLayout
+            android:id="@+id/llOtpContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvDescription">
+
+            <EditText
+                android:id="@+id/etOtp1"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_otp_box"
+                android:fontFamily="@font/poppins"
+                android:gravity="center"
+                android:hint="-"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="1"
+                android:textColor="@color/navy_primary"
+                android:textColorHint="#CBD5E1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:fontFamily="@font/poppins"
+                tools:ignore="LabelFor" />
+
+            <EditText
+                android:id="@+id/etOtp2"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_otp_box"
+                android:fontFamily="@font/poppins"
+                android:gravity="center"
+                android:hint="-"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="1"
+                android:textColor="@color/navy_primary"
+                android:textColorHint="#CBD5E1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:fontFamily="@font/poppins"
+                tools:ignore="LabelFor" />
+
+            <EditText
+                android:id="@+id/etOtp3"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_otp_box"
+                android:fontFamily="@font/poppins"
+                android:gravity="center"
+                android:hint="-"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="1"
+                android:textColor="@color/navy_primary"
+                android:textColorHint="#CBD5E1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:fontFamily="@font/poppins"
+                tools:ignore="LabelFor" />
+
+            <EditText
+                android:id="@+id/etOtp4"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_otp_box"
+                android:fontFamily="@font/poppins"
+                android:gravity="center"
+                android:hint="-"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="1"
+                android:textColor="@color/navy_primary"
+                android:textColorHint="#CBD5E1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:fontFamily="@font/poppins"
+                tools:ignore="LabelFor" />
+
+            <EditText
+                android:id="@+id/etOtp5"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_otp_box"
+                android:fontFamily="@font/poppins"
+                android:gravity="center"
+                android:hint="-"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="1"
+                android:textColor="@color/navy_primary"
+                android:textColorHint="#CBD5E1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:fontFamily="@font/poppins"
+                tools:ignore="LabelFor" />
+
+            <EditText
+                android:id="@+id/etOtp6"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_otp_box"
+                android:fontFamily="@font/poppins"
+                android:gravity="center"
+                android:hint="-"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="1"
+                android:textColor="@color/navy_primary"
+                android:textColorHint="#CBD5E1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:fontFamily="@font/poppins"
+                tools:ignore="LabelFor" />
+
+        </LinearLayout>
+
+        <!-- Resend Code / Timer Text -->
+        <TextView
+            android:id="@+id/tvResendCode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:text="@string/otp_resend_prefix"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            app:fontFamily="@font/poppins_regular"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/llOtpContainer" />
+
+        <!-- Tombol Verifikasi -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnVerifikasi"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_button_primary"
+            android:fontFamily="@font/poppins_semibold"
+            android:text="@string/btn_verify"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:fontFamily="@font/poppins_semibold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

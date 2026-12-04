@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="200dp"
+    android:viewportWidth="400"
+    android:viewportHeight="200">
+
+    <!-- Airport Indoor Hall Wall & Floor -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M0,0h400v120H0z" />
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M0,120h400v80H0z" />
+
+    <!-- Airport Overhead Directional Signs -->
+    <!-- Sign 1: Imigrasi / Arrival -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M10,10h80v25H10z" />
+    <path
+        android:fillColor="#EAB308"
+        android:pathData="M15,16h30v5H15z M15,24h40v4H15z" />
+
+    <!-- Sign 2: Selamat Datang di Indonesia -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M100,10h180v30H100z" />
+    <path
+        android:fillColor="#EAB308"
+        android:pathData="M110,16h160v7H110z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M120,26h140v5H120z" />
+
+    <!-- Sign 3: Baggage Claim / Carousel 4 -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M290,10h100v30H290z" />
+    <path
+        android:fillColor="#EAB308"
+        android:pathData="M295,16h70v6H295z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M295,26h60v5H295z" />
+
+    <!-- Pillars in Hall -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M0,35h25v125H0z M210,35h30v125H210z" />
+
+    <!-- Background Crowd / Travelers -->
+    <path
+        android:fillColor="#64748B"
+        android:pathData="M30,60c-2,0 -4,2 -4,5s2,5 4,5s4,-2 4,-5s-2,-5 -4,-5z M30,70h12v35H30z M60,62c-2,0 -4,2 -4,5s2,5 4,5s4,-2 4,-5s-2,-5 -4,-5z M60,72h12v33H60z M110,65c-2,0 -4,2 -4,5s2,5 4,5s4,-2 4,-5s-2,-5 -4,-5z M110,75h12v30H110z" />
+
+    <!-- Baggage Carousel Belt (Right Side) -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M320,110h80v45H320z" />
+    <path
+        android:fillColor="#334155"
+        android:pathData="M320,110h80v10H320z" />
+    <!-- Luggage Suitcases on Carousel -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M330,100h20v12H330z" />
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M360,98h24v14H360z" />
+
+    <!-- Main Group: Escorting Officers & Foreign Suspect (Center) -->
+
+    <!-- Officer 1 (Left Escort) -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M115,100h20v75h-20z" /> <!-- Dark Navy Pants -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M110,65h30v38h-30z" /> <!-- Dark Navy Shirt -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M118,78h6v12h-6z" /> <!-- Lanyard / Badge -->
+    <path
+        android:fillColor="#FDBA74"
+        android:pathData="M118,48h14v18h-14z" /> <!-- Head/Face -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M117,45h16v8h-16z" /> <!-- Hair -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M117,58h16v8h-16z" /> <!-- Blue Mask -->
+
+    <!-- Foreign Suspect (Center) -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M148,102h22v70h-22z" /> <!-- Jeans -->
+    <path
+        android:fillColor="#1E40AF"
+        android:pathData="M142,66h34v40h-34z" /> <!-- Blue Jacket / Hoodie -->
+    <path
+        android:fillColor="#FDBA74"
+        android:pathData="M150,48h18v18h-18z" /> <!-- Face -->
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M149,43h20v9h-20z" /> <!-- Blonde/Brown Hair -->
+
+    <!-- Officer 2 (Right Escort) -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M185,100h20v75h-20z" /> <!-- Dark Navy Pants -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M180,65h30v38h-30z" /> <!-- Dark Navy Shirt -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M188,78h6v12h-6z" /> <!-- Lanyard / Badge -->
+    <path
+        android:fillColor="#FDBA74"
+        android:pathData="M188,48h14v18h-14z" /> <!-- Head/Face -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M187,45h16v8h-16z" /> <!-- Hair -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M187,58h16v8h-16z" /> <!-- Blue Mask -->
+
+</vector>

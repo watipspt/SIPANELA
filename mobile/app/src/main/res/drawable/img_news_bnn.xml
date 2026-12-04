@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="200dp"
+    android:viewportWidth="400"
+    android:viewportHeight="200">
+
+    <!-- Sky & Background Buildings -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M0,0h400v110H0z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M260,10h20v40h-20z M290,18h25v32h-25z M320,5h30v45h-30z M360,20h20v30h-20z" />
+
+    <!-- Ground / Asphalt -->
+    <path
+        android:fillColor="#64748B"
+        android:pathData="M0,105h400v95H0z" />
+
+    <!-- BNN Backdrop Banner -->
+    <path
+        android:fillColor="#0C355A"
+        android:pathData="M20,20h180v70H20z" />
+    <!-- BNN Emblem & Text on Banner -->
+    <path
+        android:fillColor="#EAB308"
+        android:pathData="M100,28c-6,0 -10,4 -10,10s4,10 10,10s10,-4 10,-10s-4,-10 -10,-10z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,52h100v6H50z M40,62h120v5H40z M60,70h80v4H60z" />
+
+    <!-- Incinerator Machine (Metallic Oven) -->
+    <!-- Base / Stand Legs -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M45,130h10v45h-10z M145,130h10v45h-10z M40,170h120v10H40z" />
+    <!-- Main Cylinder Body -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M40,90h110v45H40z" />
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M40,90h110v15H40z" />
+    <!-- BNN Logos on Oven Body -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M60,102c-4,0 -7,3 -7,7s3,7 7,7s7,-3 7,-7s-3,-7 -7,-7z M90,102c-4,0 -7,3 -7,7s3,7 7,7s7,-3 7,-7s-3,-7 -7,-7z" />
+    <path
+        android:fillColor="#EAB308"
+        android:pathData="M120,102c-4,0 -7,3 -7,7s3,7 7,7s7,-3 7,-7s-3,-7 -7,-7z" />
+    <!-- Chimney Stack -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M130,45h14v45h-14z" />
+    <!-- Fire / Flames Top Chimney -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M132,30c-3,-6 0,-15 5,-15c5,0 8,9 5,15z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M134,35c-2,-4 0,-10 3,-10c3,0 5,6 3,10z" />
+
+    <!-- BNN Officers (White Uniforms, Caps, Navy Trousers) -->
+    <!-- Officer 1 (Putting Evidence into Machine) -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M165,110h22v60h-22z" /> <!-- Pants -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M160,82h32v30h-32z" /> <!-- White Shirt -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M168,70h16v10h-16z M164,67h24v4h-24z" /> <!-- Cap -->
+    <path
+        android:fillColor="#FDBA74"
+        android:pathData="M170,76h12v8h-12z" /> <!-- Face -->
+
+    <!-- Officer 2 (Center, Holding Block) -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M210,120h24v60h-24z" /> <!-- Pants -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M205,80h34v42h-34z" /> <!-- White Shirt -->
+    <path
+        android:fillColor="#EAB308"
+        android:pathData="M205,80h8v15h-8z M231,80h8v15h-8z" /> <!-- Badges -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M213,66h18v10h-18z M209,63h26v4h-26z" /> <!-- Cap -->
+    <path
+        android:fillColor="#FDBA74"
+        android:pathData="M215,73h14v10h-14z" /> <!-- Face -->
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M202,112h20v10h-20z" /> <!-- Evidence Block Held -->
+
+    <!-- Officer 3 (Right, Holding Block) -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M255,120h24v60h-24z" /> <!-- Pants -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M250,80h34v42h-34z" /> <!-- White Shirt -->
+    <path
+        android:fillColor="#EAB308"
+        android:pathData="M250,80h8v15h-8z M276,80h8v15h-8z" /> <!-- Badges -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M258,66h18v10h-18z M254,63h26v4h-26z" /> <!-- Cap -->
+    <path
+        android:fillColor="#FDBA74"
+        android:pathData="M260,73h14v10h-14z" /> <!-- Face -->
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M248,112h20v10h-20z" /> <!-- Evidence Block Held -->
+
+    <!-- Table at Bottom Front with Evidence -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M150,170h190v25H150z" /> <!-- Table Cloth -->
+    <!-- Evidence Packages on Table -->
+    <path
+        android:fillColor="#EAB308"
+        android:pathData="M270,158h25v12h-25z M298,158h25v12h-25z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M280,150h25v10h-25z M310,150h25v10h-25z" />
+
+    <!-- Crowd / Officers / Journalists Background -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M290,90h110v80H290z" />
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M300,75c-3,0 -5,3 -5,6s2,6 5,6s5,-3 5,-6s-2,-6 -5,-6z M325,75c-3,0 -5,3 -5,6s2,6 5,6s5,-3 5,-6s-2,-6 -5,-6z M350,75c-3,0 -5,3 -5,6s2,6 5,6s5,-3 5,-6s-2,-6 -5,-6z M375,75c-3,0 -5,3 -5,6s2,6 5,6s5,-3 5,-6s-2,-6 -5,-6z" />
+
+</vector>

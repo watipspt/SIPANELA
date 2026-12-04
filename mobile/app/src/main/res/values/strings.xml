@@ -1,0 +1,172 @@
+<resources>
+    <string name="app_name">SIPANELA</string>
+    <string name="welcome_title">Wujudkan Kampus Bebas\nNarkoba</string>
+    <string name="welcome_description">Layanan pelaporan cepat, edukasi bahaya\nnarkoba, dan perlindungan kerahasiaan\ncivitas akademika POLINELA.</string>
+    <string name="btn_masuk">Masuk</string>
+    <string name="btn_daftar">Daftar Akun Baru</string>
+
+    <!-- Registrasi -->
+    <string name="register_title">Daftar Akun</string>
+    <string name="register_subtitle">Layanan Pelaporan Cepat, Bebas Narkoba &amp;\nPerlindungan Kampus Politeknik Negeri Lampung</string>
+    <string name="label_nama_lengkap">Nama Lengkap</string>
+    <string name="hint_nama_lengkap">Masukkan Nama Lengkap</string>
+    <string name="label_npm_nip">NPM / NIP / NIK</string>
+    <string name="hint_npm_nip">Masukkan NPM, NIP, atau NIK</string>
+    <string name="label_email">Email</string>
+    <string name="hint_email">nama@gmail.com</string>
+    <string name="label_phone">No. Handphone / WhatsApp</string>
+    <string name="hint_phone">812-3456-7890</string>
+    <string name="label_password">Password</string>
+    <string name="hint_password">Minimal 8 karakter aman</string>
+    <string name="label_confirm_password">Konfirmasi Password</string>
+    <string name="hint_confirm_password">Masukkan ulang Password</string>
+    <string name="btn_daftar_action">Daftar</string>
+    <string name="already_have_account">Sudah punya akun? </string>
+    <string name="login_link">Login</string>
+    <!-- Login -->
+    <string name="login_title">Masuk ke SIPANELA</string>
+    <string name="login_subtitle">Sistem Pelaporan dan Layanan Edukasi\nBahaya Narkoba Politeknik Negeri\nLampung</string>
+    <string name="hint_login_npm_nip">Masukkan NPM NIP atau NIK</string>
+    <string name="hint_login_password">Masukkan Password</string>
+    <string name="forgot_password">Lupa Password?</string>
+    <string name="dont_have_account">Belum punya akun? </string>
+    <string name="register_link">Daftar</string>
+    <!-- Lupa Password -->
+    <string name="forgot_password_title">Lupa Password</string>
+    <string name="forgot_password_desc">Masukkan email yang sudah Anda daftarkan.\nKami akan mengirimkan kode verifikasi OTP\nuntuk menyetel ulang kata sandi.</string>
+    <string name="label_registered_email">Email Terdaftar</string>
+    <string name="btn_send_code">Kirim Kode</string>
+    <!-- Verifikasi OTP -->
+    <string name="otp_title">Verifikasi OTP</string>
+    <string name="otp_description">Masukkan 6 digit kode verifikasi yang telah\ndikirikan ke email Anda.</string>
+    <string name="otp_resend_prefix">Kirim ulang kode dalam <font color="#0B355B"><b>01:00</b></font></string>
+    <string name="otp_resend_action">Kirim ulang kode</string>
+    <string name="btn_verify">Verifikasi</string>
+
+    <!-- Password Baru / Reset Password -->
+    <string name="new_password_title">Password Baru</string>
+    <string name="new_password_desc">Kata sandi baru Anda harus memiliki minimal 8\nkarakter dan kombinasi huruf serta angka.</string>
+    <string name="label_new_password">Masukkan Password Baru</string>
+    <string name="hint_new_password">••••••••</string>
+    <string name="label_confirm_new_password">Konfirmasi Password Baru</string>
+    <string name="hint_confirm_new_password">••••••••</string>
+    <string name="min_8_chars">Min. 8 Karakter</string>
+    <string name="btn_simpan">Simpan</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_welcome_prefix">Selamat Datang,</string>
+    <string name="dashboard_user_name">Halo, Zaki Nuril !</string>
+    <string name="dashboard_sipanela_title">SIPANELA</string>
+    <string name="dashboard_encrypted_badge">100% Terenkripsi</string>
+    <string name="dashboard_sipanela_desc">Aplikasi tanggap pelaporan cepat, edukasi bahaya narkoba, dan perlindungan lingkungan kampus.</string>
+    <string name="dashboard_education_title">Edukasi Narkoba</string>
+    <string name="dashboard_education_subtitle">Pahami jenis, bahaya, &amp; regulasi narkoba</string>
+    <string name="dashboard_edu_types">Jenis-jenis\nnarkoba</string>
+    <string name="dashboard_edu_symptoms">Ciri-ciri\npemakai</string>
+    <string name="dashboard_edu_prevention">Cara\nmencegah</string>
+    <string name="dashboard_edu_impact">Dampak\nnarkoba</string>
+    <string name="dashboard_news_title">Berita terbaru</string>
+    <string name="dashboard_news_see_all">Lihat semua →</string>
+    <string name="dashboard_news_badge">Siaran Pers</string>
+    <string name="dashboard_news_item_title">BNN RI MUSNAHKAN BARANG BUKTI 12 KASUS NARKO TIKA, 25 TERSANGKA DIAMANKAN</string>
+    <string name="dashboard_news_item_meta">Oleh Humas BNN  •  23 Sep 2026</string>
+    <string name="nav_beranda">Beranda</string>
+    <string name="nav_status">Status</string>
+    <string name="nav_notifikasi">Notifikasi</string>
+    <string name="nav_profil">Profil</string>
+
+    <!-- Profil -->
+    <string name="profile_name">Zaki Nuril</string>
+    <string name="profile_identity">Mahasiswa • Politeknik Negeri Lampung</string>
+    <string name="label_profile_npm_nip">NPM/NIP</string>
+    <string name="val_profile_npm_nip">21753042</string>
+    <string name="label_profile_email">Email</string>
+    <string name="val_profile_email">zaki_nuril@gmail.com</string>
+    <string name="label_profile_phone">No. Handphone</string>
+    <string name="val_profile_phone">+62 812-3456-7890</string>
+    <string name="menu_change_password">Ubah Password</string>
+    <string name="menu_settings">Pengaturan</string>
+    <string name="menu_logout">Keluar</string>
+
+    <!-- Ubah Password (Profile) -->
+    <string name="change_password_title">Ubah Password</string>
+    <string name="label_old_password">Password Lama</string>
+    <string name="hint_old_password">Masukkan password saat ini</string>
+    <string name="label_new_password_change">Password Baru</string>
+    <string name="hint_new_password_change">Minimal 8 karakter unik</string>
+    <string name="label_confirm_new_password_change">Konfirmasi Password Baru</string>
+    <string name="hint_confirm_new_password_change">Ulangi password baru</string>
+    <string name="strength_prefix">Kekuatan: </string>
+    <string name="strength_not_filled">Belum diisi</string>
+
+    <!-- Pengaturan & Tentang Aplikasi -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_notification">Notifikasi</string>
+    <string name="settings_about">Tentang Aplikasi</string>
+    <string name="about_title">Tentang Aplikasi</string>
+    <string name="about_app_name">SIPANELA</string>
+    <string name="about_app_subtitle">Sistem Pelaporan Anti - Narkoba\nPoliteknik Negeri Lampung</string>
+    <string name="about_version_badge">Versi 1.0</string>
+    <string name="about_description">SIPANELA (sistem pelaporan anti - narkoba Politeknik Negeri Lampung) merupakan sistem yang dirancang untuk memfasilitasi pelaporan terkait dugaan penyalahgunaan atau peredaran narkoba</string>
+    <string name="about_release_label">Rilis Versi</string>
+    <string name="about_release_value">Versi 1.0 (Januari 2027)</string>
+    <string name="about_security_label">Status Keamanan</string>
+    <string name="about_security_value">Terenkripsi</string>
+    <string name="about_copyright">© 2026 SIPANELA POLINELA. All Rights Reserved.</string>
+
+    <!-- Dialog Logout -->
+    <string name="logout_dialog_title">Anda Yakin?</string>
+    <string name="logout_dialog_desc">Jika anda keluar, maka anda harus\nmemasukkan akun kembali</string>
+    <string name="logout_dialog_confirm">Ya, Keluar</string>
+    <string name="logout_dialog_cancel">Batal</string>
+
+    <!-- Membuat Laporan -->
+    <string name="create_report_title">Membuat Laporan</string>
+    <string name="report_step_1">Detail Kejadian</string>
+    <string name="report_step_2">Lokasi</string>
+    <string name="report_step_3">Konfirmasi</string>
+    <string name="report_category_label">Kategori Jenis Pelanggaran *</string>
+    <string name="report_category_desc">Pilih klasifikasi yang paling mendekati situasi yang Anda saksikan.</string>
+    <string name="report_category_default">-- Pilih Kategori Pelanggaran --</string>
+    <string name="report_time_label">Waktu Kejadian *</string>
+    <string name="report_time_desc">Pilih waktu perkiraan situasi yang Anda saksikan.</string>
+    <string name="report_time_hint">mm/dd/yyyy, --:-- --</string>
+    <string name="report_chronology_label">Kronologi Kejadian *</string>
+    <string name="report_chronology_counter">0 / 2000 Karakter</string>
+    <string name="report_chronology_desc">Jelaskan apa yang terjadi, indikasi pola, ciri-ciri pelaku tanpa membahayakan keselamatan Anda.</string>
+    <string name="report_chronology_hint">Contoh: Terlihat aktivitas mencurigakan berupa transaksi paket kecil berulang pada pukul 23:00 WIB di gang sempit...</string>
+    <string name="report_upload_label">Unggah Bukti Pendukung (Opsional)</string>
+    <string name="report_upload_title">Pilih foto sebagai pendukung pelaporan</string>
+    <string name="report_upload_desc">Maks. 10MB (JPG, PNG, JPEG)</string>
+    <string name="report_btn_next">Selanjutnya : Lokasi Kejadian</string>
+
+    <!-- Step 2: Lokasi -->
+    <string name="report_location_building_label">Gedung / Zona Kampus POLINELA *</string>
+    <string name="report_location_building_hint">Pilih salah satu zona/gedung kampus POLINELA...</string>
+    <string name="report_location_building_desc">Pilih zona perkiraan jika Anda tidak tahu nama pasti gedung tersebut.</string>
+    <string name="report_location_landmark_label">Detail Patokan Spesifik *</string>
+    <string name="report_location_landmark_hint">Contoh: Di samping tangga lantai 2 belakang lab</string>
+    <string name="report_location_landmark_desc">Sertakan petunjuk fisik visual yang mencolok (misal: warna pintu, dekat tong sampah besar, lantai gedung).</string>
+    <string name="report_location_landmark_min">Min. 10 karakter</string>
+    <string name="report_btn_next_step2">Selanjutnya : Konfirmasi &amp; Kirim</string>
+    <string name="report_btn_prev_step2">Sebelumnya : Detail Kejadian</string>
+
+    <!-- Step 3: Konfirmasi -->
+    <string name="report_statement_title">Pernyataan &amp; Persetujuan Pelapor</string>
+    <string name="report_statement_1">Saya menyatakan informasi yang saya laporkan benar adanya dan bertujuan untuk menjaga integritas serta keamanan kampus &lt;b&gt;POLINELA&lt;/b&gt;.</string>
+    <string name="report_statement_2">Saya bersedia menerima resiko sesuai dengan peraturan jika pelaporan yang saya laporkan palsu atau berbohong.</string>
+    <string name="report_btn_submit">Kirim Laporan</string>
+    <string name="report_btn_prev_step3">Sebelumnya : Ubah Lokasi</string>
+
+    <!-- Step 4: Konfirmasi Pelaporan (Success) -->
+    <string name="report_success_title">Laporan Berhasil Dikirimkan</string>
+    <string name="report_success_subtitle">Terima kasih atas kontribusi Anda dalam menjaga integritas, etika, dan keamanan lingkungan kampus &lt;b&gt;Politeknik Negeri Lampung&lt;/b&gt;.</string>
+    <string name="report_success_status_label">STATUS TINDAK LANJUT</string>
+    <string name="report_success_status_value">Menunggu Proses Verifikasi Satgas</string>
+    <string name="report_success_log_label">WAKTU PENCATATAN LOG</string>
+    <string name="report_next_steps_title">Apa tahapan berikutnya?</string>
+    <string name="report_next_steps_item1">Tim Verifikator Satgas POLINELA akan meninjau patokan lokasi fisik dan kronologi kasus dalam kurun waktu &lt;b&gt;1×24 jam kerja&lt;/b&gt;.</string>
+    <string name="report_next_steps_item2">Sesuai statuta POLINELA, perlindungan saksi dijamin penuh selama laporan diajukan secara obyektif dan beritikad baik.</string>
+    <string name="report_btn_track_status">Pantau Status Laporan</string>
+    <string name="report_btn_create_new">Buat Laporan Baru</string>
+</resources>

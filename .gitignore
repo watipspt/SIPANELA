@@ -1,0 +1,20 @@
+# Dependensi & Library
+node_modules/
+vendor/
+
+# File Konfigurasi & Rahasia
+.env
+.env.local
+.env.*.local
+
+# Hasil Build & Cache
+dist/
+build/
+.next/
+.cache/
+
+# Log & Sistem Operasi
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="com_google_android_gms_fonts_certs">
+        <item>@array/com_google_android_gms_fonts_certs_dev</item>
+        <item>@array/com_google_android_gms_fonts_certs_prod</item>
+    </array>
+    <string-array name="com_google_android_gms_fonts_certs_dev">
+        <item>
+            38918a453d07199354f8b19af05ec6562ced5788d59a37180e18263b29a4ae50082763d36d18097e23a9f0e251f79474551d28913b7da75765668e1fb7b01625
+        </item>
+    </string-array>
+    <string-array name="com_google_android_gms_fonts_certs_prod">
+        <item>
+            9f89d536e2f1e28fa0329b12e143876d7870b21699564c7f079744c8ed799195325514f0e13eb53c151ebf5195085d4697ffc644d5d36e8498867a149174062f
+        </item>
+    </string-array>
+</resources>

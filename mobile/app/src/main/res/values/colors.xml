@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="navy_primary">#0C355A</color>
+    <color name="navy_button">#0B3C65</color>
+    <color name="text_secondary">#7A8B9B</color>
+    <color name="indicator_active">#00A3FF</color>
+    <color name="indicator_inactive">#E2E8F0</color>
+</resources>
